@@ -137,7 +137,7 @@ class MockInterview(models.Model):
     profession = models.ForeignKey(Profession, on_delete=models.CASCADE)
     title = models.CharField(max_length=600)
     url = models.URLField()
-    public = models.BooleanField(default=False)
+    public = models.BooleanField(default=True)
     grade = models.CharField(max_length=100, choices=GRADES, default='Не указан')
     created_at = models.DateField(default=timezone.now)
 

@@ -29,34 +29,34 @@ services:
     networks:
       - db_net
 
-  worker:
-    restart: always
-    build: .
-    volumes:
-      - ./:/app
-    env_file:
-      - ./.env
-    depends_on:
-      - redis
-      - webapp
-      - db
-    command: 'celery -A easyoffer worker -l info'
-    networks:
-      - db_net
+#  worker:
+#    restart: always
+#    build: .
+#    volumes:
+#      - ./:/app
+#    env_file:
+#      - ./.env
+#    depends_on:
+#      - redis
+#      - webapp
+#      - db
+#    command: 'celery -A easyoffer worker -l info'
+#    networks:
+#      - db_net
 
-  beat:
-    restart: always
-    build: .
-    volumes:
-      - ./:/app
-    depends_on:
-      - redis
-      - webapp
-      - worker
-      - db
-    command: 'celery -A easyoffer beat -l info'
-    networks:
-      - db_net
+#  beat:
+#    restart: always
+#    build: .
+#    volumes:
+#      - ./:/app
+#    depends_on:
+#      - redis
+#      - webapp
+#      - worker
+#      - db
+#    command: 'celery -A easyoffer beat -l info'
+#    networks:
+#      - db_net
 
   db:
     image: postgres:15
